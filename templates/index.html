@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Transcriber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube Video Transcriber</h1>
+        <form method="POST">
+            <input type="text" name="video_url" placeholder="Enter YouTube Video URL" required>
+            <button type="submit">Get Transcript</button>
+        </form>
+
+        {% if error %}
+            <div class="error">
+                <p>Error: {{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if transcript %}
+            <div class="transcript">
+                <h2>Transcript:</h2>
+                <p>
+                    {% for item in transcript %}
+                        {{ item['text'] }}
+                    {% endfor %}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
